@@ -1,52 +1,60 @@
-public class  OOPSBannerApp{
-    public static String[] getOPattern() {
-        return new String[] {
-            " ***** ",
-            "*     *",
-            "*     *",
-            "*     *",
-            " ***** "
-        };
+import java.util.HashMap;
+
+public class OopsBannerApp {
+    public static HashMap<Character, String[]> createCharacterMap() {
+        HashMap<Character, String[]> charMap = new HashMap<>();
+
+        charMap.put('O', new String[] {
+            " ***  ",
+            "*   * ",
+            "*   * ",
+            "*   * ",
+            "*   * ",
+            "*   * ",
+            " ***  "
+        });
+
+        charMap.put('P', new String[] {
+            "****  ",
+            "*   *",
+            "*   *",
+            "*****",
+            "*    ",
+            "*    ",
+            "*    "
+        });
+
+        charMap.put('S', new String[] {
+            " **** ",
+            "*     ",
+            "*     ",
+            " **** ",
+            "     *",
+            "     *",
+            " **** "
+        });
+
+        return charMap;
     }
 
-    public static String[] getPPattern() {
-        return new String[] {
-            "****** ",
-            "*     *",
-            "****** ",
-            "*      ",
-            "*      "
-        };
-    }
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap) {
+        int patternHeight = charMap.get('O').length;
 
-    // Method to generate the pattern for the letter 'S'
-    public static String[] getSPattern() {
-        return new String[] {
-            " ***** ",
-            "*      ",
-            " ***** ",
-            "      *",
-            " ***** "
-        };
-    }
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
 
-    // Main method to run the banner display
-    public static void main(String[] args) {
+            for (char ch : message.toCharArray()) {
+                String[] pattern = charMap.get(ch);
+                sb.append(pattern[line]).append(" "); 
+            }
 
-        // Declare String Arrays to hold patterns for each letter
-        String[] oPattern = getOPattern();
-        String[] pPattern = getPPattern();
-        String[] sPattern = getSPattern();
-
-        // Use the loop to assemble each line of the banner to create
-        // the visual effect for the message "OOPS"
-        for (int i = 0; i < oPattern.length; i++) {
-            System.out.println(
-                oPattern[i] + "   " +
-                oPattern[i] + "   " +
-                pPattern[i] + "   " +
-                sPattern[i]
-            );
+            System.out.println(sb.toString());
         }
+    }
+
+    public static void main(String[] args) {
+        HashMap<Character, String[]> charMap = createCharacterMap();
+        String message = "OOPS";
+        displayBanner(message, charMap);
     }
 }
